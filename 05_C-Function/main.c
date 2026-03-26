@@ -20,6 +20,14 @@ int main(void) {
         printf("Good Bye!\n");
     }
 
+    // for 循环语句
+    int arr[5] = {1, 2, 3, 4, 5};
+    printf("数组 arr 的元素：");
+    for (int i = 0; i < 5; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
     // 调用函数
     int sum = add(1, 2);
     printf("1 + 2 = %d\n", sum);
