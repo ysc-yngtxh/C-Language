@@ -2,8 +2,8 @@
 // Created by 游家纨绔 on 15 3月 2026.
 //
 
-#include "hello-01.h"
 #include <stdio.h>
+#include "hello-01.h"
 
 void sayHello() {
     printf("Hello from say_hello function!\n\n");
