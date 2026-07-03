@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "hello-01.h"
 
-void sayHello() {
-    printf("Hello from say_hello function!\n\n");
-    puts("Hello from say_hello function!\n\n");
+void sayHello01() {
+    printf("Hello from say_hello01 function!\n\n");
+    puts("Hello from say_hello01 function!\n\n");
 }
