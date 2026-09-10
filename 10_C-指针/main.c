@@ -14,8 +14,6 @@
 // 实际开发中，C89/C99 兼容性最好，C11/C18 是目前主流，C23 是未来趋势。
 // 编译时指定遵循C11标准：gcc test.c -o test -std=c11
 int main(void) {
-    printf("Hello, World!\n");
-
     // 定义普通变量并赋值
     int a = 1;
 

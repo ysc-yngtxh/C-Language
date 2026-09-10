@@ -7,11 +7,11 @@
 #include <stdio.h>
 
 
-// 标识符常量
+// 宏定义：标识符常量
 #define MAX_LEVEL 100
 
 int a = 1;
-
+enum {num1=1, num2=2};
 enum Color { RED=3, GREEN=29, BLUE=123L };  // 定义一个枚举类型 Color，包含三个枚举常量 RED、GREEN 和 BLUE
 
 int main(void) {
@@ -26,7 +26,7 @@ int main(void) {
 
 
     int num1,num2;
-    scanf("%d %d", &num1, &num2);  // 从用户输入中读取一个整数，并将其存储到局部变量 a 中
+    scanf("%d %d", &num1, &num2);      // 从用户输入中读取一个整数，并将其存储到局部变量 a 中
     printf("sum = %d\n", num1 + num2);
 
 

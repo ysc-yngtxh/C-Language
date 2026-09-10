@@ -3,7 +3,7 @@
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
 
 cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
-project(C_Language C)
+project(C_Language C)                # 定义项目名称
 
 # 使用的C编译器设定为C11标准
 set(CMAKE_C_STANDARD 11)
@@ -16,10 +16,10 @@ add_executable(C_Language main.c
 
 # 第一个参数：源代码子目录路径
 # 第二个参数（可选）：二进制文件输出目录
-add_subdirectory(01_C-Start 01_C-Start-build)
-add_subdirectory(02_C-DataType 02_C-DataType-build)
-add_subdirectory(03_C-Variable 03_C-Variable-build)
-add_subdirectory(04_C-Array 04_C-Array-build)
-add_subdirectory(05_C-Function 05_C-Function-build)
+add_subdirectory(01_C-输入输出 01_C-Start-build)
+add_subdirectory(02_C-数据类型 02_C-DataType-build)
+add_subdirectory(03_C-变量 03_C-Variable-build)
+add_subdirectory(04_C-数组 04_C-Array-build)
+add_subdirectory(05_C-函数 05_C-Function-build)
 add_subdirectory(06_C-Operator 06_C-Operator-build)
-add_subdirectory(10_C-Pointer 10_C-Pointer-build)
+add_subdirectory(10_C-指针 10_C-Pointer-build)
