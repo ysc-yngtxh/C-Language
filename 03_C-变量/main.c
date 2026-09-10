@@ -7,6 +7,13 @@
 #include <stdio.h>
 
 
+// C语言中有一批保留的名字的符号，这些符号被称为保留字或者关键字。
+// 关键字都有特殊的意义，是保留给 C语言 使用的，程序员自己在创建标识符的时候是不能和关键字重复的，关键字也是不能自己创建的。
+//     auto const int long char default double float short signed unsigned
+//     if else for do while switch case continue break return enum extern
+//     goto register sizeof typedef static struct union void volatile
+// 注：在C99标准中加入了 inline、restrict、_Bool、_Complex、_Imaginary等关键字。
+
 // 宏定义：标识符常量
 #define MAX_LEVEL 100
 
