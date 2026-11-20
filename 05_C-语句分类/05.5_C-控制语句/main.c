@@ -6,6 +6,12 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
+// 控制语句：用于控制程序的执行流程，以实现程序的各种结构方式（C语言支持三种结构：顺序结构、选择结构、循环结构），它们由特定的语句定义符组成。
+//   C语言 有九种控制语句，可分成以下三类：
+//     1．条件判断语句也叫分支语句：if语句、switch语句；
+//     2.循环执行语句：do while语句、While语句、for语句；
+//     3.转向语句：break语句、goto语句、continue语句、return语句。
+
 int add(int a, int b) { return a + b; }
 
 int main(void) {

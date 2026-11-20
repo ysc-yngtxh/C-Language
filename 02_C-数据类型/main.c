@@ -8,16 +8,19 @@
 #include <float.h>  // 专门用于浮点型极值的头文件
 #include <string.h> // 用于 strlen 函数的使用
 
-// 整型
-//   1、短整型 short a;
-//   2、整型   int b;
-//   3、长整型 long c;
-//   4、长整型 long long c;
-// 浮点型
-//   1、单精度 float d;
-//   2、双精度 double e;
 // 字符型
-//   1、字符 char f;
+//   1、字符 char a;
+// 整型
+//   1、短整型   short b;
+//   2、整型     int c;
+//   3、长整型   long d;
+//   4、超长整型 long long e;
+// 浮点型（指的就是小数点可以浮动的数字：如 123.45 可以写成 12.345*10^1 还可以写成 1.2345*10^2）
+//   1、单精度   float f;
+//   2、双精度   double g;
+//   3、长双精度 long double h;
+// 布尔类型
+//   1、表示真/假（使用整数 0 表示假，非零值表示真） _Bool i;
 
 
 // 除了浮点型之外，其他两个类型都是有 unsigned 和 signed 形式的。
@@ -47,13 +50,29 @@ int main(void) {
     //   3、%z 修饰符：C99 标准引入的格式修饰符，专门用于匹配 size_t 类型的参数，告诉 printf 这个参数是 size_t 类型。
     //   4、u 格式符：表示输出无符号十进制整数（unsigned decimal integer）。
     // 合起来，%zu 就是 printf 中专门用于输出 size_t 类型值的格式化占位符，是符合 C 标准的正确写法。
-    printf("short     的大小：%zu 字节\n", sizeof(short));
-    printf("int       的大小：%zu 字节\n", sizeof(int));
-    printf("long      的大小：%zu 字节\n", sizeof(long));
-    printf("long long 的大小：%zu 字节\n", sizeof(long long));
-    printf("float     的大小：%zu 字节\n", sizeof(float));
-    printf("double    的大小：%zu 字节\n", sizeof(double));
-    printf("char      的大小：%zu 字节\n", sizeof(char));
+    printf("char        的大小：%zu 字节\n", sizeof(char));
+    printf("short       的大小：%zu 字节\n", sizeof(short));
+    printf("int         的大小：%zu 字节\n", sizeof(int));
+    printf("long        的大小：%zu 字节\n", sizeof(long));
+    // C语言规定：sizeof(long) >= sizeof(int)，所以在有的机器里 long 类型长度可能为 4 字节也可能是 8 字节。
+    // 因此，如果有需求必须要使用 8 字节整型的话，建议直接使用 long long 类型。
+    printf("long long   的大小：%zu 字节\n", sizeof(long long));
+    printf("float       的大小：%zu 字节\n", sizeof(float));
+    printf("double      的大小：%zu 字节\n", sizeof(double));
+    // C语言规定：sizeof(long double) >= sizeof(double)，所以在有的机器里 long double 类型长度可能是 8 字节，也可能是 16字节。
+    printf("long double 的大小：%zu 字节\n", sizeof(long double));
+
+    // sizeof 输出变量的大小 -- 其实针对的还是变量的类型
+    int num = 100;
+    printf("%zu 字节\n", sizeof(num));
+    printf("%zu 字节\n", sizeof num);  // 注意：sizeof 省略括号的写法针对变量与表达式，对于 基础数据类型 省括号会报错
+
+    // sizeof 是在编译阶段完成的（不是运行时），不会执行括号里的表达式
+    short s = 12;
+    int i = 10;
+    printf("size 表达式结果：%zu\n", sizeof(s = i + 1));
+    printf("size 表达式结果：s = %d\n", s); // ⚠️：这里结果是 12，不是 11
+
 
     // 二、输出各类型的取值范围（使用limits.h的预定义常量）
     printf("=== 各整数类型取值范围 ===\n");
@@ -111,6 +130,7 @@ int main(void) {
     printf("方式2: %s\n", b);                   // 可能输出: abcdef后面跟着随机字符，直到遇到 '\0'
     printf("方式3: %s\n", c);                   // 正常输出: abcdef后面跟着随机字符，直到遇到 '\0'
     printf("方式4: %s\n", d);                   // 正常输出: abcdef
+    printf("方式4: %c\n", 'X');                 // %c用于输出单个字符char，%s用于输出字符串
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
