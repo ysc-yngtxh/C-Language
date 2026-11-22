@@ -1,4 +1,3 @@
-
 # CMakeLists.txt 作用我们需要知道 gcc（GNU Compiler Collection），
 # gcc 作用是将源文件编译（Compile）成可执行文件，根据代码结构进行编译的过程就叫构建（build）,
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
