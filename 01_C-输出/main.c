@@ -6,12 +6,11 @@
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-#include "behavior/hello-01.h"
 // #include <stdlib.h>：提供内存分配（malloc/free）、随机数（rand）等功能；
 // #include <string.h>：提供字符串处理（strlen/strcpy）等功能；
 // #include <math.h>：  提供数学计算（sqrt/sin）等功能。
 
+#include "behavior/hello-01.h"
 
 // C 语言核心标准按时间排序：C89/C90（基础）→ C99 → C11 → C17/C18（修订）→ C23（最新）；
 // 实际开发中，C89/C99 兼容性最好，C11/C18 是目前主流，C23 是未来趋势。
