@@ -8,19 +8,22 @@
 #include <float.h>  // 专门用于浮点型极值的头文件
 #include <string.h> // 用于 strlen 函数的使用
 
-// 字符型
-//   1、字符 char a;
-// 整型
-//   1、短整型   short b;
-//   2、整型     int c;
-//   3、长整型   long d;
-//   4、超长整型 long long e;
-// 浮点型（指的就是小数点可以浮动的数字：如 123.45 可以写成 12.345*10^1 还可以写成 1.2345*10^2）
-//   1、单精度   float f;
-//   2、双精度   double g;
-//   3、长双精度 long double h;
-// 布尔类型
-//   1、表示真/假（使用整数 0 表示假，非零值表示真） _Bool i;
+// 一、内置类型
+//    字符型
+//      1、字符 char a;
+//    整型
+//      1、短整型   short b;
+//      2、整型     int c;
+//      3、长整型   long d;
+//      4、超长整型 long long e;
+//    浮点型（指的就是小数点可以浮动的数字：如 123.45 可以写成 12.345*10^1 还可以写成 1.2345*10^2）
+//      1、单精度   float f;
+//      2、双精度   double g;
+//      3、长双精度 long double h;
+//    布尔类型
+//      1、表示真/假（使用整数 0 表示假，非零值表示真） _Bool i;
+// 二、自定义类型
+//    数组、结构体struct、枚举enum、联合体union
 
 
 // 除了浮点型之外，其他两个类型都是有 unsigned 和 signed 形式的。
@@ -82,6 +85,7 @@ int main(void) {
     printf("long long    : %lld ~ %lld\n", LLONG_MIN, LLONG_MAX);
     printf("float        : %f ~ %f\n",     -FLT_MAX, FLT_MAX);
     printf("double       : %lf ~ %lf\n",   -DBL_MAX, DBL_MAX);
+    printf("long double  : %Lf ~ %Lf\n",   -LDBL_MAX, LDBL_MAX);
     printf("unsigned int : 0 ~ %u\n",      UINT_MAX);
     printf("unsigned char: 0 ~ %u\n",      UCHAR_MAX);
 

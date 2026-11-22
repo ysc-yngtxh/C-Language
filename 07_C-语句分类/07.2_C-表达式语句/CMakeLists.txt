@@ -4,8 +4,10 @@
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
 
 cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
-project(02_C-DataType C)             # 定义项目名称
+project(07.2_C-Expression C)         # 定义项目名称
 
-set(CMAKE_C_STANDARD 11)             # 使用的C编译器设定为C11标准
+# 使用的C编译器设定为C11标准
+set(CMAKE_C_STANDARD 11)
 
-add_executable(02_C-DataType main.c) # 定义可执行文件目标，告诉CMake构建一个可执行文件
+# 定义可执行文件目标，告诉CMake构建一个可执行文件
+add_executable(07.2_C-Expression main.c)

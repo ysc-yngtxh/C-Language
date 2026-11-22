@@ -49,21 +49,13 @@ int main(void) {
     snprintf(array, 255, "Hello, %s", "World!");
 
 
-
     // 定义普通变量并赋值
     int a = 1;
     printf("a 的原始数据：%d\n", a);     // 原始值为 1
 
 
-
     sayHello01();  // 调用 sayHello 函数，输出问候信息
 
-
-
-    // scanf 本身是 C 语言标准输入函数，但存在两个关键问题，导致编译器给出警告
-    // 1、缓冲区溢出风险：如果输入的数据超出变量存储范围（比如给 int 型变量输入超长数字），会导致缓冲区溢出，引发程序崩溃或安全漏洞；
-    // 2、现代编译器的兼容性提示：GCC、MSVC 等主流编译器（尤其是高版本）会将 scanf 标记为 “非安全函数”，优先推荐更安全的替代函数（如 scanf_s、fgets+sscanf）。
-    scanf("%d", &a);        // scanf 也来自 stdio.h
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
