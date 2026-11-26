@@ -27,7 +27,8 @@
 
 
 // 除了浮点型之外，其他两个类型都是有 unsigned 和 signed 形式的。
-// unsigned 表示为无符号类型（即没有负号的数据），signed 表示有符号类型（即可以表示负号的数据）。
+// signed：表示一个类型带有正负号，包含负值。
+// unsigned：表示一个类型不带正负号，只能表示零和正整数。
 
 // int student_id1;        向系统申请了一个 int 类型的内存空间，并且命名为 student_id1
 // int student_id2 = 100;  向系统申请了一个 int 类型的内存空间，并且命名为 student_id2，同时在内存分配完空间之后，将 100 这个值存储到 student_id2 这个内存空间中
