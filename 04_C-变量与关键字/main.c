@@ -13,12 +13,12 @@
 //     goto register sizeof typedef static struct union void volatile
 // 注：在C99标准中加入了 inline、restrict、_Bool、_Complex、_Imaginary等关键字。
 
-// 宏定义：标识符常量
+// 宏定义：标识符常量 - 编译时常量
 #define MAX_LEVEL 100
 
 int a = 1;
-enum {num1=1, num2=2};
-enum Color { RED=3, GREEN=29, BLUE=123L };  // 定义一个枚举类型 Color，包含三个枚举常量 RED、GREEN 和 BLUE
+enum {num1=1, num2=2};                      // 枚举类型 - 属于编译时常量
+enum Color { RED=3, GREEN=29, BLUE=123L };  // 定义枚举类型 Color，包含三个枚举常量 RED、GREEN 和 BLUE
 
 int main(void) {
     printf("全局变量 a = %d\n", a);

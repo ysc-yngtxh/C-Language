@@ -4,8 +4,7 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <math.h>
-#include <stdio.h>
-#include "goto.c"
+#include "goto语句.c"
 
 // 控制语句：用于控制程序的执行流程，以实现程序的各种结构方式（C语言支持三种结构：顺序结构、选择结构、循环结构），它们由特定的语句定义符组成。
 //   C语言 有九种控制语句，可分成以下三类：
