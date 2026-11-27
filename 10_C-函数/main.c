@@ -4,8 +4,8 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include "单文件声明.c"
-#include "多文件声明.h"
+#include "include/单文件声明.c"
+#include "include/多文件声明.h"
 
 // Add 函数的参数 x 和 y 只是形式上存在的，不会向内存申请空间，不会真实存在的，所以叫形式参数。
 // 形式参数只有在函数被调用的过程中为了存放实参传递过来的值，才会向内存申请空间，这个过程就是形参的实例化。

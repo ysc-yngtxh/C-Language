@@ -10,10 +10,10 @@ set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
 add_executable(10_C-Function main.c
-        多文件声明.h
-        多文件声明.c
+        include/多文件声明.h
+        include/多文件声明.c
 )
 
 add_library(10_C-Function-Lib STATIC
-        多文件声明.c
+        include/多文件声明.c
 )

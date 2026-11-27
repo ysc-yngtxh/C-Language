@@ -4,9 +4,9 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include "二维数组.c"
-#include "数组练习题一.c"
-#include "数组练习题二.c"
+#include "include/二维数组.c"
+#include "include/数组练习题一.c"
+#include "include/数组练习题二.c"
 
 // 宏定义：标识符常量 - 编译时常量
 #define MAX_LEVEL 100
