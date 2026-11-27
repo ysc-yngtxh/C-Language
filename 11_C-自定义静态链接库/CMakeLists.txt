@@ -12,13 +12,20 @@ set(CMAKE_C_STANDARD 11)
 # 1. 定义可执行文件目标，告诉CMake构建一个可执行文件（只包含 main.c）
 add_executable(11_C-Statement main.c)
 
-# 2. 把当前目录加入头文件搜索路径（这样 main.c 里的 #include "多文件声明.h" 才能找到）
-target_include_directories(11_C-Statement PRIVATE ${CMAKE_SOURCE_DIR})
+# ${CMAKE_SOURCE_DIR}        （即项目目录 - C-Language）
+# ${CMAKE_CURRENT_SOURCE_DIR}（即当前目录 - 11_C-自定义静态链接库）
 
-# 3. 链接静态库
+# 2. 找头文件：明确告诉编译器在当前目录找
+#    解释：给 11_C-Statement 这个构建目标，添加一个头文件搜索路径，路径是 ${CMAKE_CURRENT_SOURCE_DIR}（即当前目录）。
+target_include_directories(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+# 3. 找库文件目录：明确告诉链接器去 lib 文件夹下找
+target_link_directories(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+
+# 4. 链接静态库
 #   <1>、链接库文件名叫做 lib10_C-Function-Lib.a
 #        注意：文件名叫 libxxx.a，在这里写的时候要去掉 lib 前缀和 .a 后缀，只写 xxx
 target_link_libraries(11_C-Statement PRIVATE 10_C-Function-Lib)
 #   <2>、假设链接库文件名叫做 10_C-Function-Lib.a
 #        要么把文件重命名为 lib10_C-Function-Lib.a，要么在 CMake 里写全路径：
-# target_link_libraries(11_C-Statement PRIVATE ${CMAKE_SOURCE_DIR}/11_C-自定义静态链接库/10_C-Function-Lib.a)
+# target_link_libraries(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10_C-Function-Lib.a)
