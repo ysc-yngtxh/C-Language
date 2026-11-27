@@ -3,7 +3,6 @@
 //
 
 #include <stdio.h>
-#include "hello-01.h"
 
 void sayHello01() {
     // printf 是一个库函数，它的功能是在标准输出设备（一般指屏幕）上进行信息的打印。

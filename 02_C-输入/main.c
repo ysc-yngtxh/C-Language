@@ -32,6 +32,7 @@ int main(void) {
     //      ①、如果坚持在 VSCode编译器 中使用 scanf 函数，可以将 `#define _CRT_SECURE_NO_WARNINGS` 这段代码放在使用 scanf函数 文件的第一行
     //      ②、源文件的创建其实是拷贝了一个叫 newc++File.cpp 的文件，只要在 newc++File.cpp 中加上：#define _CRT_SECURE_NO_WARNINGS，那么以后 VSCode编译器 中创建的文件中就自带这段代码，无需手动提供
     //   3、CLion编译器 默认捆绑的是 MinGW（GCC 的 Windows 移植版）。GCC 遵循 C标准，不会因为“安全隐患”而阻止你使用 scanf，所以能正常编译。
+    int a = 0;
     printf("请输入数字：");
     scanf("%d", &a);        // &a 中的 & 符号表示取地址操作符，取出 a 的地址
     printf("输入数字为：%d\n", a);

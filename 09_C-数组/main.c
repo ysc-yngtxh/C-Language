@@ -88,6 +88,9 @@ int main(void) {
     // 练习题 2
     practiceQuestionsTwo();
 
+    // TODO 在 C 语言中，打印数组并没有像 Python 或 Java 那样可以直接 print(array) 的一键方法。
+    //      你必须通过循环（for 或 while），逐个访问数组元素并打印。
+
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
 

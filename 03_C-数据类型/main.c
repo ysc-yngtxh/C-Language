@@ -125,7 +125,7 @@ int main(void) {
     printf("方式2的大小: %lu\n", sizeof(b));     // 输出: 6
     printf("方式3的大小: %lu\n", sizeof(c));     // 输出: 6
     printf("方式4的大小: %lu\n", sizeof(d));     // 输出: 7
-    // strlen 会一直查找 '\0'
+    // strlen 会一直查找 '\0'，结果为 '\0' 之前的长度
     printf("方式1的长度: %lu\n", strlen(a));     // 输出: 6（找到 '\0'）
     printf("方式2的长度: %lu\n", strlen(b));     // 输出: 不确定（可能大于6，直到找到内存中的 '\0'）
     printf("方式3的长度: %lu\n", strlen(c));     // 输出: 不确定（可能大于6，直到找到内存中的 '\0'）

@@ -1,0 +1,24 @@
+# CMakeLists.txt 作用我们需要知道 gcc（GNU Compiler Collection），
+# gcc 作用是将源文件编译（Compile）成可执行文件，根据代码结构进行编译的过程就叫构建（build）,
+# 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
+
+cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
+project(11_C-Statement C)            # 定义项目名称
+
+# 使用的C编译器设定为C11标准
+set(CMAKE_C_STANDARD 11)
+
+
+# 1. 定义可执行文件目标，告诉CMake构建一个可执行文件（只包含 main.c）
+add_executable(11_C-Statement main.c)
+
+# 2. 把当前目录加入头文件搜索路径（这样 main.c 里的 #include "多文件声明.h" 才能找到）
+target_include_directories(11_C-Statement PRIVATE ${CMAKE_SOURCE_DIR})
+
+# 3. 链接静态库
+#   <1>、链接库文件名叫做 lib10_C-Function-Lib.a
+#        注意：文件名叫 libxxx.a，在这里写的时候要去掉 lib 前缀和 .a 后缀，只写 xxx
+target_link_libraries(11_C-Statement PRIVATE 10_C-Function-Lib)
+#   <2>、假设链接库文件名叫做 10_C-Function-Lib.a
+#        要么把文件重命名为 lib10_C-Function-Lib.a，要么在 CMake 里写全路径：
+# target_link_libraries(11_C-Statement PRIVATE ${CMAKE_SOURCE_DIR}/11_C-自定义静态链接库/10_C-Function-Lib.a)
