@@ -9,4 +9,7 @@ project(12_C-Keywords C)             # 定义项目名称
 set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
-add_executable(12_C-Keywords main.c)
+add_executable(12_C-Keywords main.c
+        include/extern-keyword.c
+        include/static-keyword.c
+)

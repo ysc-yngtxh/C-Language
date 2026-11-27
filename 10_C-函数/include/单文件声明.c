@@ -9,7 +9,11 @@ int AddSingleFile(int x, int y) {
     return x + y;
 }
 
-int ReduceSingleFile(int x, int y);  // 函数声明
+// 函数声明：
+//   由于 ReduceSingleFile() 方法的结构体位于被执行的 singleFileDeclaration() 方法后面，而 C 语言编译器又是自上而下逐行解析的。
+//   如果没有前置 ReduceSingleFile() 函数声明，那么当编译器在 singleFileDeclaration() 内部看到对 ReduceSingleFile() 的调用时，
+//   就会报 "隐式声明 (implicit declaration)" 警告或错误。
+int ReduceSingleFile(int x, int y);
 
 void singleFileDeclaration() {
 
