@@ -10,7 +10,7 @@
 int main(void) {
 
     // C语言提供了一个叫 rand() 的可以生成随机数函数，而 rand() 函数的使用需要包含头文件<stdlib.h>，它会返回一个 0~RAND_MAX 之间的随机整数。
-    // RAND_MAX 是一个常量，表示 rand() 函数所能返回的最大值。通常情况下，RAND_MAX的值为32767。
+    // RAND_MAX 是一个常量，表示 rand() 函数所能返回的最大值。通常情况下，RAND_MAX的值为 32767。
 
     printf("%d\n", rand());
     printf("%d\n", rand());
@@ -20,7 +20,7 @@ int main(void) {
 
     // TODO 问题：以上打印的随机数，每次执行结果都相同。那还叫什么随机数？
 
-    // 深入了解后，不难发现，其实 rand() 函数生成的随机教是伪随机的，伪随机数不是真正的随机数，是通过某种算法生成的随机数。
+    // 深入了解不难发现，其实 rand() 函数生成的随机教是伪随机的，伪随机数不是真正的随机数，是通过某种算法生成的随机数。
     // 真正的随机数是无法预测下一个值是多少时，而 rand() 函数是对一个叫 “种子” 基准值进行运算生成的随机数，
     // 之所以前面每次运行程序产生随机数序列是一样的，是因为 rand() 函数生成随机数默认种子是1，如果要生成不同的随机数，就要让种子是变化的。
 
@@ -66,13 +66,13 @@ int main(void) {
 
     time_t start_time = time(NULL); // 记录游戏开始的时间（时间戳，单位为秒）
     int guess = 0, count = 5;       // guess 为用户输入数字；count 为输入次数
-    int r = rand() % 100 + 1;       // r 为系统生成的随机数
+    int randNum = rand() % 100 + 1; // randNum 为系统生成的随机数
     while (count) {
         printf("猜数字游戏开始，你当前还剩下%d次机会，请输入你猜数字：", count);
         scanf("%d", &guess);
-        if (guess > r) {
+        if (guess > randNum) {
             printf("猜大了，请再试一次：\n");
-        } else if (guess < r) {
+        } else if (guess < randNum) {
             printf("猜小了，请再试一次：\n");
         } else {
             printf("恭喜你，猜对了！");
