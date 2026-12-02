@@ -4,13 +4,38 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
+#include "minesweeper/game.h"
+#include "minesweeper/input.h"
 
-int main(void) {
+/**
+ * 扫雷游戏主程序
+ *
+ * 操作说明：
+ *   - 输入 "行 列 R" 翻开指定位置的单元格
+ *   - 输入 "行 列 F" 在指定位置插旗/取消插旗
+ *   - 行号和列号从 1 开始
+ */
+int main(void)
+{
+    printf("========================================\n");
+    printf("            欢迎来到扫雷游戏！\n");
+    printf("========================================\n");
+    printf("操作说明：\n");
+    printf("  - 输入 \"行 列 R\" 翻开单元格\n");
+    printf("  - 输入 \"行 列 F\" 插旗/取消插旗\n");
+    printf("  - 行号和列号从 1 开始\n");
+    printf("  - 棋盘大小：%d x %d，地雷数量：%d\n",
+           BOARD_HEIGHT, BOARD_WIDTH, MINE_COUNT);
+    printf("========================================\n");
 
-    // 第一次点击不会是雷。格子里的数字表示它周围有几个雷。游戏目标是找出所有雷。找错则输。点击表情重新开始。“二选一”留到最后，可任选，需先清完其他方块。
-    short r = (short) (32767+1);
-    printf("%d", r);
-    return 0;  // 返回值 0，表示程序成功结束，用于退出程序
+    // 初始化游戏
+    Game game;
+    game_init(&game);
+
+    // 运行游戏
+    game_run(&game);
+
+    return 0;
 }
 
 

@@ -9,4 +9,11 @@ project(13_C-Game C)                 # 定义项目名称
 set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
-add_executable(13_C-Game main.c)
+add_executable(13_C-Game main.c
+        minesweeper/game.h
+        minesweeper/game.c
+        minesweeper/board.h
+        minesweeper/board.c
+        minesweeper/input.h
+        minesweeper/input.c
+)
