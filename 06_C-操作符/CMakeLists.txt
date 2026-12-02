@@ -9,4 +9,7 @@ project(06_C-Operator C)             # 定义项目名称
 set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
-add_executable(06_C-Operator main.c)
+add_executable(06_C-Operator main.c
+        include/原码_反码_补码.c
+        include/原码_反码_补码.h
+)

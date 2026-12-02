@@ -10,12 +10,14 @@
 
 // 一、内置类型
 //    字符型
-//      1、字符 char a;
+//      1、字符   char a;
+//      2、字符串 char a[];
 //    整型
-//      1、短整型   short b;
-//      2、整型     int c;
-//      3、长整型   long d;
-//      4、超长整型 long long e;
+//      1、小整数类型   char c;
+//      2、短整型      short b;
+//      3、整型        int c;
+//      4、长整型      long d;
+//      5、超长整型     long long e;
 //    浮点型（指的就是小数点可以浮动的数字：如 123.45 可以写成 12.345*10^1 还可以写成 1.2345*10^2）
 //      1、单精度   float f;
 //      2、双精度   double g;
@@ -42,7 +44,6 @@
 // 生命周期：变量的生命周期指的是变量的的创建到变量的销毁之间的一个时间段
 //   1、局部变量的生命周期是从变量定义开始，到变量所在的代码块结束为止
 //   2、全局变量的生命周期是从程序开始运行，到程序结束为止
-extern int a; // 声明一个外部变量 a，实际定义在其他文件中
 
 int main(void) {
     // 一、输出各数据类型的大小（使用sizeof运算符）
@@ -57,9 +58,9 @@ int main(void) {
     printf("char        的大小：%zu 字节\n", sizeof(char));
     printf("short       的大小：%zu 字节\n", sizeof(short));
     printf("int         的大小：%zu 字节\n", sizeof(int));
-    printf("long        的大小：%zu 字节\n", sizeof(long));
-    // C语言规定：sizeof(long) >= sizeof(int)，所以在有的机器里 long 类型长度可能为 4 字节也可能是 8 字节。
+    // C语言规定：sizeof(long) >= sizeof(int)，所以在 Windows（含 64 位）通常为 4 字节；Linux/macOS 64 位通常为 8 字节。
     // 因此，如果有需求必须要使用 8 字节整型的话，建议直接使用 long long 类型。
+    printf("long        的大小：%zu 字节\n", sizeof(long));
     printf("long long   的大小：%zu 字节\n", sizeof(long long));
     printf("float       的大小：%zu 字节\n", sizeof(float));
     printf("double      的大小：%zu 字节\n", sizeof(double));
