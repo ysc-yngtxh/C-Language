@@ -10,6 +10,10 @@ set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
 add_executable(06_C-Operator main.c
-        include/原码_反码_补码.c
-        include/原码_反码_补码.h
+        include/1_原码_反码_补码.c
+        include/1_原码_反码_补码.h
+        include/2_位操作符使用案例.c
+        include/2_位操作符使用案例.h
+        include/3_结构体.c
+        include/3_结构体.h
 )
