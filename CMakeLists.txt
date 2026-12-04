@@ -45,4 +45,8 @@ add_subdirectory(11_C-关键字typedef、static、external/11.3_关键字-typede
 add_subdirectory(12_C-扫雷游戏 12_C-Game-build)
 add_subdirectory(13_C-函数递归/13.1_递归概念 13.1_C-Recursion-build)
 add_subdirectory(13_C-函数递归/13.2_n的阶乘 13.2_C-Factorial-build)
+add_subdirectory(13_C-函数递归/13.3_顺序打印整数每一位 13.3_C-SequentialPrinting-build)
+add_subdirectory(13_C-函数递归/13.4_斐波那契数列 13.4_C-FibonacciSequence-build)
+add_subdirectory(13_C-函数递归/13.5_青蛙跳台阶 13.5_C-Steps-build)
+add_subdirectory(13_C-函数递归/13.6_汉诺塔 13.6_C-TowerOfHanoi-build)
 add_subdirectory(14_C-指针 14_C-Pointer-build)
