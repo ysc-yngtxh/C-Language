@@ -1,8 +1,9 @@
-//
-// Created by 游家纨绔 on 04 12月 2026.
-//
-
-#include "1_n的阶乘.h"
+// #include - 表示一个预处理命令，用来引入头文件。
+// std      - Standard，标准输入输出库
+// i        - input
+// o        - output
+// .h       - 头文件（header file）的后缀
+#include <stdio.h>
 
 // 求 n 的阶乘
 // 思路：n! = n * (n-1)!，所以我们可以把求 n 的阶乘转化为求 (n-1) 的阶乘，直到 n=0 时，0! = 1，这就是递归的限制条件。
@@ -15,10 +16,12 @@ int Fac(int n) {
     }
 }
 
-void recursion() {
+int main(void) {
     int n = 5;
     int result = Fac(n);
     printf("%d 的阶乘是 %d\n", n, result);
+
+    return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
 
 // Fac函数是可以产生正确的结果，但是在递归函数调用的过程中涉及一些运行时的开销

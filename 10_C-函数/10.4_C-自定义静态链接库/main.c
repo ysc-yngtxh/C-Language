@@ -4,7 +4,7 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include "../10.3_多文件声明/include/多文件声明.h"
+#include "lib/多文件声明.h"
 
 int main(void) {
 

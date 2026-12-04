@@ -41,5 +41,6 @@ add_subdirectory(10_C-函数/10.3_多文件声明 10.3_C-MultipleFileDeclaration
 add_subdirectory(10_C-函数/10.4_C-自定义静态链接库 10.4_C-Statement-build)
 add_subdirectory(11_C-关键字typedef、static、external 11_C-Keywords-build)
 add_subdirectory(12_C-扫雷游戏 12_C-Game-build)
-add_subdirectory(13_C-函数递归 13_C-Recursion-build)
+add_subdirectory(13_C-函数递归/13.1_递归概念 13.1_C-Recursion-build)
+add_subdirectory(13_C-函数递归/13.2_n的阶乘 13.2_C-Factorial-build)
 add_subdirectory(14_C-指针 14_C-Pointer-build)
