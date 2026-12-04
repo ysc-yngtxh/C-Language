@@ -4,7 +4,6 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include "include/static-keyword.h"
 
 // 比如，不同平台下 int 的大小不同，可以使用 typedef 统一定义
 typedef unsigned int uint;
@@ -15,10 +14,6 @@ typedef struct {
     int x;
     int y;
 } Point; // Point 是 struct Point 的别名
-
-// extern 用来声明外部符号的
-extern int variable;
-extern int Add(int x, int y);
 
 
 int main(void) {
@@ -31,13 +26,6 @@ int main(void) {
 
     uint a = 10; // 等价于 unsigned int a = 10;
     Point p1;    // 直接写 Point 即可，无需加 struct
-
-    // 打印 extern 修饰的变量值
-    printf("%d\n", variable);
-    printf("%d\n", Add(2,4));
-
-    // 调用 static 修饰的方法
-    staticKeyword();
 
 
     // TODO 如果将 extern-keyword.c 文件中的变量与函数都加上 static 关键字，那么无法项目无法启动并报错
