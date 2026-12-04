@@ -15,7 +15,7 @@ int AddSingleFile(int x, int y) {
 //   就会报 "隐式声明 (implicit declaration)" 警告或错误。
 int ReduceSingleFile(int x, int y);
 
-void singleFileDeclaration() {
+int main(void) {
 
     int a = 2, b = 3;
     int c = AddSingleFile(a, b);

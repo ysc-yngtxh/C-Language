@@ -3,29 +3,29 @@
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
 
 cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
-project(11_C-Statement C)            # 定义项目名称
+project(10.4_C-Statement C)            # 定义项目名称
 
 # 使用的C编译器设定为C11标准
 set(CMAKE_C_STANDARD 11)
 
 
 # 1. 定义可执行文件目标，告诉CMake构建一个可执行文件（只包含 main.c）
-add_executable(11_C-Statement main.c)
+add_executable(10.4_C-Statement main.c)
 
 # ${CMAKE_SOURCE_DIR}        （即项目目录 - C-Language）
 # ${CMAKE_CURRENT_SOURCE_DIR}（即当前目录 - 11_C-自定义静态链接库）
 
 # 2. 找头文件：明确告诉编译器在当前目录找
-#    解释：给 11_C-Statement 这个构建目标，添加一个头文件搜索路径，路径是 ${CMAKE_CURRENT_SOURCE_DIR}（即当前目录）。
-target_include_directories(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+#    解释：给 10.4_C-Statement 这个构建目标，添加一个头文件搜索路径，路径是 ${CMAKE_CURRENT_SOURCE_DIR}（即当前目录）。
+target_include_directories(10.4_C-Statement PRIVATE .)
 
 # 3. 找库文件目录：明确告诉链接器去 lib 文件夹下找
-target_link_directories(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib)
+target_link_directories(10.4_C-Statement PRIVATE lib)
 
 # 4. 链接静态库
-#   <1>、链接库文件名叫做 lib10_C-Function-Lib.a
+#   <1>、链接库文件名叫做 lib10.3_C-MultipleFileDeclarations-Lib.a
 #        注意：文件名叫 libxxx.a，在这里写的时候要去掉 lib 前缀和 .a 后缀，只写 xxx
-target_link_libraries(11_C-Statement PRIVATE 10_C-Function-Lib)
-#   <2>、假设链接库文件名叫做 10_C-Function-Lib.a
-#        要么把文件重命名为 lib10_C-Function-Lib.a，要么在 CMake 里写全路径：
-# target_link_libraries(11_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10_C-Function-Lib.a)
+target_link_libraries(10.4_C-Statement PRIVATE 10.3_C-MultipleFileDeclarations-Lib)
+#   <2>、假设链接库文件名叫做 10.3_C-MultipleFileDeclarations-Lib.a
+#        要么把文件重命名为 lib10.3_C-MultipleFileDeclarations-Lib.a，要么在 CMake 里写全路径：
+# target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10.3_C-MultipleFileDeclarations-Lib.a)
