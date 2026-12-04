@@ -52,7 +52,7 @@ int main(void) {
     printf("a 的原始数据：%d\n", a);     // 原始值为 1
 
 
-    sayHello01();  // 调用 sayHello 函数，输出问候信息
+    sayHello();  // 调用 sayHello 函数，输出问候信息
 
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序

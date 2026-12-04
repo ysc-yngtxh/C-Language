@@ -2,7 +2,6 @@
 // Created by 游家纨绔 on 03 12月 2026.
 //
 
-#include "3_结构体.h"
 #include <stdio.h>
 
 // 结构成员访问操作符
@@ -27,7 +26,7 @@ struct Teacher {
 struct Student stu5;
 struct Student stu6 = {"张三", 18, 90.5}; // 结构体初始化
 
-void struct_test() {
+int main(void) {
     // 局部变量
     struct Student stu7;
     struct Student stu8 = {"李四", 19, 80.5};
@@ -36,5 +35,5 @@ void struct_test() {
     struct Teacher tea3 = {.name = "钱七", .age = 29, .salary = 1000.0, .stu4 = {"赵六", 19, 90.0f}}; // 结构体初始化
     printf("stu2.name = %s, stu2.age = %d, stu2.scope = %.2f\n", stu8.name, stu8.age, stu8.scope);
     printf("tea3.name = %s, tea3.age = %d, tea3.salary = %.2f, tea3.stu10.name = %s, tea3.stu10.age = %d, tea3.stu10.scope = %.2f\n",
-           tea3.name, tea3.age, tea3.salary, tea3.stu4.name, tea3.stu4.age, tea3.stu4.scope);
+            tea3.name, tea3.age, tea3.salary, tea3.stu4.name, tea3.stu4.age, tea3.stu4.scope);
 }

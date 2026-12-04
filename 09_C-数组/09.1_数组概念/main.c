@@ -4,13 +4,12 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include "include/二维数组.c"
-#include "include/数组练习题一.c"
-#include "include/数组练习题二.c"
+
 
 // 宏定义：标识符常量 - 编译时常量
 #define MAX_LEVEL 100
 enum {num1=1, num2=2};  // 定义一个枚举类型 - 属于编译时常量
+
 
 int main(void) {
 
@@ -78,15 +77,6 @@ int main(void) {
     // 0x16f38a3c0
     // 以上为打印的数组元素地址，可以发现：一个int长度为 4 个字节，从 b0 => b4 => b8 => bc => c0 都是按 4 的数值增长
 
-
-    // 二维数组
-    twoDimensionalArray();
-
-    // 练习题 1
-    practiceQuestionsOne();
-
-    // 练习题 2
-    practiceQuestionsTwo();
 
     // TODO 在 C 语言中，打印数组并没有像 Python 或 Java 那样可以直接 print(array) 的一键方法。
     //      你必须通过循环（for 或 while），逐个访问数组元素并打印。

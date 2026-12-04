@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <arm/limits.h>
 
-void practiceQuestionsTwo() {
+int main(void) {
 
     // 练习题 2：
     //   二分查找：给定一个升序的整型数组，在这个数组中查找到指定的值 n，找到了就打印 n 的下标，找不到就打印 “找不到”

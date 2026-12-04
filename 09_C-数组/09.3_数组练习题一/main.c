@@ -22,7 +22,7 @@
 #endif
 
 
-void practiceQuestionsOne() {
+int main (void) {
 
     // 练习 1：多个字符从两端移动，向中间汇聚
     char arr1[] = "welcome to bit!!!";

@@ -5,7 +5,7 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
-void twoDimensionalArray() {
+int main(void) {
 
     // 二维数组：完全初始化
     int arr[3][5] = {1,2,3,4,5,2,3,4,5,6,3,4,5,6,7};   // 等同于 {{1,2,3,4,5}, {2,3,4,5,6}, {3,4,5,6,7}}

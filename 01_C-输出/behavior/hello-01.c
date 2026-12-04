@@ -4,7 +4,8 @@
 
 #include <stdio.h>
 
-void sayHello01() {
+// 函数添加 static 关键字作用：
+void sayHello() {
     // printf 是一个库函数，它的功能是在标准输出设备（一般指屏幕）上进行信息的打印。
     // 支持（%d、%s 等）格式化，需要手动加 \n 才能换行，输出到 stdout，相对较慢（需解析格式）
     printf("Hello from say_hello01 function!\n\n");
