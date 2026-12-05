@@ -36,4 +36,6 @@ int main(void) {
     printf("stu2.name = %s, stu2.age = %d, stu2.scope = %.2f\n", stu8.name, stu8.age, stu8.scope);
     printf("tea3.name = %s, tea3.age = %d, tea3.salary = %.2f, tea3.stu10.name = %s, tea3.stu10.age = %d, tea3.stu10.scope = %.2f\n",
             tea3.name, tea3.age, tea3.salary, tea3.stu4.name, tea3.stu4.age, tea3.stu4.scope);
+
+    return 0;   // 返回值 0，表示程序成功结束，用于退出程序
 }

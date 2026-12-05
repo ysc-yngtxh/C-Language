@@ -73,5 +73,5 @@ int main() {
     // 测试方法二：迭代法可以轻松应对很大的 n (例如 n=90 时结果都在 long long 范围内)
     printf("迭代计算结果: 跳 %d 级台阶共有 %lld 种跳法\n", n, jumpFloorIter(n));
 
-    return 0;
+    return 0;   // 返回值 0，表示程序成功结束，用于退出程序
 }

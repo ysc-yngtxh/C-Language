@@ -24,6 +24,7 @@ int main(void) {
     int d = ReduceSingleFile(a, b);
     printf("%d\n", d);
 
+    return 0;   // 返回值 0，表示程序成功结束，用于退出程序
 }
 
 int ReduceSingleFile(int x, int y) {

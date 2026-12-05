@@ -10,27 +10,27 @@
 
 // 一、内置类型
 //    字符型
-//      1、字符   char a;
-//      2、字符串 char a[];
+//      1、char a;         字符
+//      2、char a[];       字符串
 //    整型
-//      1、小整数类型   char c;
-//      2、短整型      short b;
-//      3、整型        int c;
-//      4、长整型      long d;
-//      5、超长整型     long long e;
+//      1、char c;         小整数类型
+//      2、short b;        短整型
+//      3、int c;          整型
+//      4、long d;         长整型
+//      5、long long e;    超长整型
 //    浮点型（指的就是小数点可以浮动的数字：如 123.45 可以写成 12.345*10^1 还可以写成 1.2345*10^2）
-//      1、单精度   float f;
-//      2、双精度   double g;
-//      3、长双精度 long double h;
+//      1、float f;        单精度
+//      2、double g;       双精度
+//      3、long double h;  长双精度
 //    布尔类型
-//      1、表示真/假（使用整数 0 表示假，非零值表示真） _Bool i;
+//      1、_Bool i;        表示真/假（使用整数 0 表示假，非零值表示真）
 // 二、自定义类型
 //    数组、结构体struct、枚举enum、联合体union
 
 
 // 除了浮点型之外，其他两个类型都是有 unsigned 和 signed 形式的。
-// signed：表示一个类型带有正负号，包含负值。
-// unsigned：表示一个类型不带正负号，只能表示零和正整数。
+//   signed：  表示一个类型带有正负号，包含负值。
+//   unsigned：表示一个类型不带正负号，只能表示零和正整数。
 
 // int student_id1;        向系统申请了一个 int 类型的内存空间，并且命名为 student_id1
 // int student_id2 = 100;  向系统申请了一个 int 类型的内存空间，并且命名为 student_id2，同时在内存分配完空间之后，将 100 这个值存储到 student_id2 这个内存空间中

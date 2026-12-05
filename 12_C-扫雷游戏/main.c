@@ -35,7 +35,7 @@ int main(void)
     // 运行游戏
     game_run(&game);
 
-    return 0;
+    return 0;   // 返回值 0，表示程序成功结束，用于退出程序
 }
 
 

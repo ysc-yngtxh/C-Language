@@ -41,6 +41,7 @@ int main (void) {
         right--;
     }
 
+    return 0;   // 返回值 0，表示程序成功结束，用于退出程序
 }
 
 
