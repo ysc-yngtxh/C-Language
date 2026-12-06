@@ -32,6 +32,7 @@ int main(void) {
 
 
     int num1,num2;
+    printf("请输入两个整数：");
     scanf("%d %d", &num1, &num2);      // 从用户输入中读取一个整数，并将其存储到局部变量 a 中
     printf("sum = %d\n", num1 + num2);
 
