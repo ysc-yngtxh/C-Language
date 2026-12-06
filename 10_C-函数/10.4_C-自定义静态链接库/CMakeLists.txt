@@ -30,5 +30,5 @@ target_link_directories(10.4_C-Statement PRIVATE lib)
 target_link_libraries(10.4_C-Statement PRIVATE 10.3_C-MultipleFileDeclarations-Lib)
 #    <写法2>、提供链接库文件的相对路径
 # target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/lib10.3_C-MultipleFileDeclarations-Lib.a)
-# target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10.3_C-MultipleFileDeclarations-Lib.a)
+# target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/MultipleFileDeclarations-Lib.a)
 # target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10.3_C-MultipleFileDeclarations-Lib.exe)
