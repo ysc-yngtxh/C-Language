@@ -4,7 +4,7 @@
 // o        - output
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
-#include <arm/limits.h>
+#include <limits.h>
 
 int main(void) {
 
