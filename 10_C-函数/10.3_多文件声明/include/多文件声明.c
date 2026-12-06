@@ -15,6 +15,7 @@ int AddMultipleFile(int x, int y) {
 //   就会报 "隐式声明 (implicit declaration)" 警告或错误。
 int ReduceMultipleFile(int x, int y);
 
+
 void multipleFileDeclaration() {
 
     int a = 4, b = 5;
@@ -25,6 +26,7 @@ void multipleFileDeclaration() {
     printf("%d\n", d);
 
 }
+
 
 int ReduceMultipleFile(int x, int y) {
     return x - y;

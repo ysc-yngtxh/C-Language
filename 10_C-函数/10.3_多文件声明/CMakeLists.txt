@@ -15,7 +15,7 @@ add_executable(10.3_C-MultipleFileDeclarations main.c
 )
 
 # 语法：add_library(<库名称> [STATIC | SHARED | MODULE] <源文件...>)
-# 用于定义一个静态链接库（Static Library）。在 Mac 电脑上生成 .a 文件（静态链接库）
+# 用于定义一个静态链接库（Static Library）。在 Mac 电脑上生成 .a 文件（静态链接库）；在 Windows 电脑上会生成 .exe 文件（静态链接库）
 add_library(10.3_C-MultipleFileDeclarations-Lib STATIC
         include/多文件声明.c
 )
