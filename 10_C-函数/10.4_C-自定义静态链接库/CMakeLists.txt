@@ -23,9 +23,12 @@ target_include_directories(10.4_C-Statement PRIVATE .)
 target_link_directories(10.4_C-Statement PRIVATE lib)
 
 # 4. 链接静态库
-#   <1>、链接库文件名叫做 lib10.3_C-MultipleFileDeclarations-Lib.a
-#        注意：文件名叫 libxxx.a，在这里写的时候要去掉 lib 前缀和 .a 后缀，只写 xxx
+#    <写法1>、Windows 系统上生成的链接库文件名叫做：10.3_C-MultipleFileDeclarations-Lib.exe
+#            Mac 系统上生成的链接库文件名叫做：    lib10.3_C-MultipleFileDeclarations-Lib.a
+#       注意：Windows 系统在书写时，只去掉 .exe 后缀即可；
+#            Mac 系统在书写时，需要去掉 lib 前缀和 .a 后缀
 target_link_libraries(10.4_C-Statement PRIVATE 10.3_C-MultipleFileDeclarations-Lib)
-#   <2>、假设链接库文件名叫做 10.3_C-MultipleFileDeclarations-Lib.a
-#        要么把文件重命名为 lib10.3_C-MultipleFileDeclarations-Lib.a，要么在 CMake 里写全路径：
+#    <写法2>、提供链接库文件的相对路径
+# target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/lib10.3_C-MultipleFileDeclarations-Lib.a)
 # target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10.3_C-MultipleFileDeclarations-Lib.a)
+# target_link_libraries(10.4_C-Statement PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/lib/10.3_C-MultipleFileDeclarations-Lib.exe)
