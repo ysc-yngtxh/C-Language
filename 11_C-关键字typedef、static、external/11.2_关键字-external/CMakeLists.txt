@@ -3,7 +3,7 @@
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
 
 cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
-project(11.2_C-Keyword-external C)             # 定义项目名称
+project(11.2_C-Keyword-external C)   # 定义项目名称
 
 # 使用的C编译器设定为C11标准
 set(CMAKE_C_STANDARD 11)
