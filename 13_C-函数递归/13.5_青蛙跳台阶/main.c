@@ -39,7 +39,6 @@ long long jumpFloorIter(int n) {
     // 从第 3 级台阶开始计算，一直算到第 n 级
     for (int i = 3; i <= n; i++) {
         result = a + b; // 当前的 f(n) = f(n-1) + f(n-2)
-
         // 为下一次循环更新变量，向前推进
         a = b;
         b = result;
