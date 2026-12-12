@@ -8,13 +8,13 @@
 int main(void) {
 
     // 1、字符指针变量
-    char ch = 'A';
-    char* pch = &ch; // 定义一个字符指针变量，指向字符变量ch的地址
-    printf("Value of ch = %c\n", *pch); // 输出字符指针所指向的值，即ch的值
+    char c = 'A';
+    char* pc = &c;
+    printf("Value of ch = %c\n", *pc);
 
-    char ch2 = "Hello, World!";
-    char* pch2 = &ch2;      // 定义一个字符指针变量，指向字符串常量的首地址，这里的赋值是把首字符a的地址赋值给pch2
-    printf("%s\n", *pch2); // 输出字符指针所指向的字符串，即字符串常量的内容
+    char c2 = "Hello, World!";
+    char* pc2 = &c2;      // 定义一个字符指针变量，指向字符串常量的首地址，这里的赋值是把首字符a的地址赋值给pc2
+    printf("%s\n", *pc2); // 输出字符指针所指向的字符串，即字符串常量的内容
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
