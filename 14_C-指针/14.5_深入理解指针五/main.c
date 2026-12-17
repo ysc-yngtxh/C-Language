@@ -61,15 +61,13 @@ int main(void) {
 
     printf("=============================================================\n");
 
-    // 2. qsort函数：C语言标准库中的一个函数，用于对数组进行排序。它的函数原型如下：
-          /* void qsort(void *base,  // base：表示指针，指向要排序的数组的第一个元素，且数组元素可以是任意类型
-           *            size_t num,  // num ：表示数组中元素的个数
-           *            size_t size, // size：表示数组中每个元素的大小
-           *            // qsort函数会根据compar函数的返回值来决定元素的排序顺序，从而实现对数组的排序。注意：compar 函数会始终认为返回值是第一个参数与第二个参数的差值。
-           *            // compar是一个函数指针，用于比较两个元素的大小。返回负数，说明第一个参数小于第二个参数；如果第一个元素等于第二个元素，返回0，说明两参数一致；返回正数，说明第一个参数大于第二个参数。
-           *            int (*compar)(const void *, const void *)
-           * );
-           */
+    // 2. qsort函数：C语言标准库中的一个函数，用于对数组进行排序。
+    //    它的函数原型：void qsort(void *base, size_t num, size_t size, int (*compar)(const void *, const void *))
+    //               参数一：base 表示指针，指向要排序的数组的第一个元素，且数组元素可以是任意类型
+    //               参数二：num  表示数组中元素的个数
+    //               参数三：size 表示数组中每个元素的大小
+    //               参数四：qsort函数会根据compar函数的返回值来决定元素的排序顺序，从而实现对数组的排序。注意：compar 函数会始终认为返回值是第一个参数与第二个参数的差值。
+    //                      compar是一个函数指针，用于比较两个元素的大小。返回负数，说明第一个参数小于第二个参数；如果第一个元素等于第二个元素，返回0，说明两参数一致；返回正数，说明第一个参数大于第二个参数。
 
     int arr[10] = { 5, 2, 9, 1, 5, 6, 7, 3, 8, 4 };
     int sz = sizeof(arr) / sizeof(arr[0]);
@@ -79,16 +77,17 @@ int main(void) {
     }
 
 
-    qsort(arr_struct, sizeof(arr_struct)/sizeof(arr_struct[0]), sizeof(arr_struct[0]), cmp_stu_by_age);
-    for (int i = 0; i < sizeof(arr_struct)/sizeof(arr_struct[0]); i++) {
+    int arr_sz = sizeof(arr_struct)/sizeof(arr_struct[0]);
+    qsort(arr_struct, arr_sz, sizeof(arr_struct[0]), cmp_stu_by_age);
+    for (int i = 0; i < arr_sz; i++) {
         // 结构体成员访问方式一
         printf("%s %d %.2f\n", arr_struct[i].name, arr_struct[i].age, arr_struct[i].score);
     }
 
     printf("\n");
 
-    qsort(arr_struct, sizeof(arr_struct)/sizeof(arr_struct[0]), sizeof(arr_struct[0]), cmp_stu_by_score);
-    for (int i = 0; i < sizeof(arr_struct)/sizeof(arr_struct[0]); i++) {
+    qsort(arr_struct, arr_sz, sizeof(arr_struct[0]), cmp_stu_by_score);
+    for (int i = 0; i < arr_sz; i++) {
         // 结构体成员访问方式二
         struct Students *p = &arr_struct[i];
         printf("%s %d %.2f\n", p->name, p->age, p->score);
