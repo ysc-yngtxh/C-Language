@@ -5,12 +5,10 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
-
 int * test() {
     int n = 100; // 局部变量：n在函数test()执行完毕后就会被释放掉，n的内存空间就会被操作系统回收。
     return &n;
 }
-
 size_t my_strlen(const char *str) {
     size_t length = 0;
     while (*str != '\0') { // 遍历字符串直到遇到结束符
@@ -19,13 +17,11 @@ size_t my_strlen(const char *str) {
     }
     return length;         // 返回字符串长度
 }
-
 void Swap(int a, int b) {
     int temp = a;
     a = b;
     b = temp;
 }
-
 void modifyValue(int *p1, int *p2) {
     int* temp = p1;
     *p1 = *p2;
@@ -43,10 +39,10 @@ int main(void) {
     //          const修饰的指针变量 p 本身，指针变量的指向是不能修改的，但是指针指向的内容是可以通过解引用来修改的。
 
     // 示例一：指针不能修改被 const 修饰的变量值
-    const int a = 10;      // 常量a 是 const int，类型上是“不可修改对象”。
+    const int a = 10;      // 常量a 是 const int 类型，属于是“不可修改对象”。
     int *p1 = &a;          // 指针 *p1 指向 常量a 地址
-    *p1 = 100;             // ❌错误，编译虽然能通过，但是不能通过指针的解引用来修改 常量a 的值
-    printf("a = %d\n", a); // 输出a的值 100
+    *p1 = 100;             // ❌错误，编译和运行期虽然能通过，但是不能通过指针的解引用来修改 常量a 的值，因为最后的结果不会被修改成功的。
+    printf("a = %d\n", a); // 输出a的值 10
 
     // 示例二：const 在指针 * 的左边，是不能修改指针指向内容的值
     int b = 20;
@@ -56,7 +52,7 @@ int main(void) {
     int const *pp2 = &b;   // 指针 p2 指向 变量b，但不能通过指针修改b的值
     // *p2 = 200;          // ❌错误，编译会报错，不能通过指针修改变量b的值
     p2 = &c;               // ✅正确，可以修改指针p2的指向
-    printf("b = %d\n", b); // 输出b的值 200
+    printf("*p2 = %d\n", *p2); // 输出 *p2 的值 30
 
     // 示例三：const 在指针 * 的右边，是不能修改指针指向的
     int *const p3 = &b;    // 常量指针p3指向 变量b，可以通过指针修改 b 的值
@@ -98,7 +94,7 @@ int main(void) {
 
     // 野指针示例二：数组指针访问越界
     int arr[10] = {0};
-    int *p5 = arr; // p 指向数组 arr 的首元素
+    int *p5 = arr; // 指针变量p5 指向数组的首元素：arr 表示数组的首元素
     for (int i = 0; i <= 11; i++) {
         printf("%d ", *(p5 + i)); // ❌错误，编译虽然能通过，当指针指向的范围超出数组arr的范围时，p就是野指针
     }
@@ -141,7 +137,7 @@ int main(void) {
     // 5、指针的使用和传值调用
     char arr2[] = "Hello, World!";
     size_t len = my_strlen(arr2); // 调用自定义的字符串长度函数
-    printf("len = %d\n", len);
+    printf("len = %ld\n", len);
 
     // 5.2、传值调用
     //      在C语言中，函数参数传递有两种方式：传值调用和传址调用。
@@ -151,12 +147,12 @@ int main(void) {
     // 示例一：传值调用
     int a1 = 100, b1 = 200;
     Swap(a1, b1);
-    printf("a1 = %d, b1 = %d\n", a1, b1); // 输出：a1=100, b1=200，说明 Swap() 函数内部的修改没有影响到main函数中的a和b
+    printf("a1 = %d, b1 = %d\n", a1, b1); // 输出：a1=100, b1=200，说明 Swap() 函数内部的修改逻辑没有影响到main函数中的 a 和 b值
 
     // 示例二：传址调用
     int a2 = 100, b2 = 200;
     modifyValue(&a2, &b2);
-    printf("a2 = %d，b2 = %d\n", a2, b2); // 输出：a2=200, b2=100，说明 modifyValue() 函数内部的修改影响到了main函数中的a和b
+    printf("a2 = %d，b2 = %d\n", a2, b2); // 输出：a2=200, b2=100，说明 modifyValue() 函数内部的修改影响到了main函数中的 a 和 b值
 
 
     return 0; // 返回值 0，表示程序成功结束，用于退出程序

@@ -5,8 +5,8 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
-void print_row(const int (*p)[4], int r) {
-    for (int i = 0; i < r; i++) {
+void print_row(const int (*p)[4], int row) {
+    for (int i = 0; i < row; i++) {
         for (int j = 0; j < 4; j++) {     // 这里的 4 是列数，必须小于或等于二维数组的列数，否则会出现访问越界的情况
             printf("%d ", p[i][j]);       // 第一种写法
         }
@@ -17,11 +17,9 @@ void print_row(const int (*p)[4], int r) {
         printf("\n");
     }
 }
-
 void test() {
     printf("hehe\n");
 }
-
 int Add(int x, int y) {
     return x + y;
 }
@@ -29,7 +27,7 @@ int Add(int x, int y) {
 
 int main(void) {
 
-    // TODO 1、字符指针变量
+    // 1、字符指针变量
     char c = 'A';
     char* pc = &c; // 定义一个字符指针变量，指向字符变量ch的地址
     printf("Value of ch = %c\n", *pc); // 输出字符指针所指向的值，即ch的值
@@ -75,26 +73,35 @@ int main(void) {
     //      str3、str4 是两个指针，指向字符串字面量："Hello, World!"。这里比的是两个指针值（地址）是否相同，对于相同内容的字符串字面量，编译器会进行合并存储（字符串池化），所以比较结果为 true。
 
 
-    // TODO 2、数组指针：存放的是数组地址，能够指向数组的指针变量
+    // 2、数组指针：存放的是数组地址，能够指向数组的指针变量
     int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
     int (*parr)[10] = &arr; // 定义一个数组指针变量，指向一个包含10个整数的数组
+    printf("%d\n", *parr);
+    printf("%d\n", *(parr+0));
+    printf("%d\n", parr[0]);
 
     // 注意区分: int *p        是指针变量，通常指向一个整数；
     //          int *p[10]    是指针数组，也就是包含 10 个指针的数组；
     //          int (*p)[10]  是数组指针，指向一个包含 10 个整数的数组。
 
-    // 二维数组传参的本质 -- 通常数组指针用于二维数组
+    // 二维数组传参的本质 -- 通常 数组指针 用于二维数组
     int arr2[3][4] = { {1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12} };
     int (*parr2)[4] = arr2; // 二维数组 arr2 指向的是第一行的一维数组地址，也就是一个含 4 个 int 的数组
-    printf("arr2[0][1] = %d\n", (*(*parr2) + 1));
+    // parr2 是指针变量，指向二维数组的第一行，类型是 int (*)[4]
+    // *parr2 表示解引用后二维数组的第一行数组，也就是含 4 个 int 的一维数组 arr2[0]。类型是 int[4]，会在表达式中退化为 int*
+    printf("arr2[0][1] = %d\n", (*parr2)[1]);         // 2: (*parr2)[1] = arr2[0][1]
+    printf("arr2[0][1] = %d\n", *((*parr2) + 1));     // 2: 因为 *parr2 表示的是"整个一维数组"，而整个数组在绝大多数表达式中是不能直接当值使用，只能退化成指向首元素的指针，而首元素地址+1则表示第二个元素地址，再进行解引用即可表示为 arr2[0][1]
+    printf("arr2[0][0] + 1 = %d\n", (*(*parr2)) + 1); // 2: (*(*parr2)) 表示对第一行的一维数组首元素进行解引用，其值为 1，再加上 1，结果为 2
+    printf("%d\n", *((*(parr2 + 0)) + 1)); // 2: 第 1 行第 2 个元素
     printf("%d\n", parr2[0][1]); // 2: 第 1 行第 2 个元素
     printf("%d\n", parr2[1][2]); // 7: 第 2 行第 3 个元素
+    printf("%d\n", *(parr2+1)[2]); // 7: 第 2 行第 3 个元素
 
     print_row(arr2, sizeof(arr2)/sizeof(arr2[0]));
 
 
-    // TODO 3、函数指针变量
-    //        注意：函数 test 与 &test 是等价的，都是函数 test 的地址
+    // 3、函数指针变量
+    //    注意：函数 test 与 &test 是等价的，都是函数 test 的地址
     printf("%p\n", test);
     printf("%p\n", &test);
     // 以下两种写法含义表示是一样的
