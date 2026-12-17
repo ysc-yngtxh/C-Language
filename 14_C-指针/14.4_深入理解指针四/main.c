@@ -160,8 +160,8 @@ int main(void) {
     parr_t p10 = &arr;
     printf("*p10[0] = %d\n", *p10[0]);
 
-    // 定义一个 signal 函数：接收 int 和函数指针 pfun_t，返回 pfun_t。
-    pfun_t signal(int, pfun_t);
+    // 定义一个 signals 函数：接收 int 和函数指针 pfun_t 参数，返回 pfun_t 类型函数指针。
+    pfun_t signals(int, pfun_t);
 
 
     // 5、函数指针数组（局限性：方法的参数与返回类型必须一致）
