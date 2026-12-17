@@ -77,6 +77,7 @@ int main(void) {
     }
 
 
+    // 结构体成员排序
     int arr_sz = sizeof(arr_struct)/sizeof(arr_struct[0]);
     qsort(arr_struct, arr_sz, sizeof(arr_struct[0]), cmp_stu_by_age);
     for (int i = 0; i < arr_sz; i++) {
