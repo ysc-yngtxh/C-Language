@@ -5,16 +5,125 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
+void print_row(const int (*p)[4], int r) {
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < 4; j++) {     // 这里的 4 是列数，必须小于或等于二维数组的列数，否则会出现访问越界的情况
+            printf("%d ", p[i][j]);       // 第一种写法
+        }
+        printf("    ");
+        for (int j = 0; j < 4; j++) {     // 这里的 4 是列数，必须小于或等于二维数组的列数，否则会出现访问越界的情况
+            printf("%d ", *(*(p+i) + j)); // 第二种写法：等价于 p[i][j]
+        }
+        printf("\n");
+    }
+}
+
+void test() {
+    printf("hehe\n");
+}
+
+int Add(int x, int y) {
+    return x + y;
+}
+
+
 int main(void) {
 
-    // 1、字符指针变量
+    // TODO 1、字符指针变量
     char c = 'A';
-    char* pc = &c;
-    printf("Value of ch = %c\n", *pc);
+    char* pc = &c; // 定义一个字符指针变量，指向字符变量ch的地址
+    printf("Value of ch = %c\n", *pc); // 输出字符指针所指向的值，即ch的值
 
     char c2[] = "Hello, World!";
-    char* pc2 = c2;       // 定义一个字符指针变量，指向字符串常量的首地址，这里的赋值是把首字符a的地址赋值给pc2
-    printf("%s\n", *pc2); // 输出字符指针所指向的字符串，即字符串常量的内容
+    char* pc2 = &c2;      // 定义一个字符指针变量，指向字符串常量的首地址，这里的赋值是把首字符a的地址赋值给pch2
+    printf("%c\n", *pc2); // `pc2` 的解引用，输出字符 a
+    printf("%s\n", pc2);  // `pc2` 值即为 字符串常量的首地址，而 %s 只要有起始地址开始取值，遇到 \0 就结束，所以输出字符串常量的内容
+    // printf("%s\n", *pc2);  ❌运行时报错 `EXC_BAD_ACCESS`。
+    // 解析报错：`*pc2` 是解引用，拿到的是第一个字符 `char`（即 'H'，ASCII 72 = `0x48`）。
+    //         于是 `printf` 把这个字符值当成内存地址去读取字符串，从一个非法的小地址（`0x48` 附近）开始读，直到遇到 `\0` —— 这就是 `EXC_BAD_ACCESS` 的来源
+
+    char* pc3 = "Hello, World!"; // 定义一个字符指针变量，指向字符串常量的首地址
+    printf("%c\n", *pc3); // pc3 的解引用，输出字符 a
+    printf("%s\n", pc3);  // pc3值即为 字符串常量的首地址，而 %s 只要有起始地址开始取值，遇到 \0 就结束，所以输出字符串常量的内容
+    // printf("%s\n", *pc3); ❌运行时报错 `EXC_BAD_ACCESS`。
+    // 解析报错：`*pc3` 是解引用，拿到的是第一个字符 `char`（即 'H'，ASCII 72 = `0x48`）。
+    //         于是 `printf` 把这个字符值当成内存地址去读取字符串，从一个非法的小地址（`0x48` 附近）开始读，直到遇到 `\0` —— 这就是 `EXC_BAD_ACCESS` 的来源
+
+    // *pc3 = 'W';  ❌运行时报错 `EXC_BAD_ACCESS`
+    // 解析报错：char* 只是保存地址的指针，指针变量pc3存在栈中，而指针指向的内容在常量区；
+    //         char[] 是数组，编译器会为它在栈上开辟独立空间，并把字符串拷贝一份进去，是可以进行读写的。
+    //         所以定义的 char* pc3 = "Hello, World!"; 中字符串常量是只读的，不能修改其内容
+    /* 为了避免出现以上运行期报错的写法，字符指针的正确定义应该加上一个 const 关键字 */
+    const char* pch4 = "Hello, World!"; // 定义一个指向字符串常量的常量字符指针变量
+
+
+    char str1[] = "Hello, World!";
+    char str2[] = "Hello, World!";
+    const char* str3 = "Hello, World!";
+    const char* str4 = "Hello, World!";
+    if (str1 == str2) {
+        printf("str1 and str2 point to the same address.\n");
+    } else {
+        printf("str1 and str2 point to different addresses.\n");
+    }
+    if (str3 == str4) {
+        printf("str3 and str4 point to the same address.\n");
+    } else {
+        printf("str3 and str4 point to different addresses.\n");
+    }
+    // 解析：str1、str2 是两个不同的字符数组，在 == 表达式里，数组名比较会被理解为首元素地址比较，这两个数组各自有独立存储空间，所以首地址不同，比较结果是 false。
+    //      str3、str4 是两个指针，指向字符串字面量："Hello, World!"。这里比的是两个指针值（地址）是否相同，对于相同内容的字符串字面量，编译器会进行合并存储（字符串池化），所以比较结果为 true。
+
+
+    // TODO 2、数组指针：存放的是数组地址，能够指向数组的指针变量
+    int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
+    int (*parr)[10] = &arr; // 定义一个数组指针变量，指向一个包含10个整数的数组
+
+    // 注意区分: int *p        是指针变量，通常指向一个整数；
+    //          int *p[10]    是指针数组，也就是包含 10 个指针的数组；
+    //          int (*p)[10]  是数组指针，指向一个包含 10 个整数的数组。
+
+    // 二维数组传参的本质 -- 通常数组指针用于二维数组
+    int arr2[3][4] = { {1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12} };
+    int (*parr2)[4] = arr2; // 二维数组 arr2 指向的是第一行的一维数组地址，也就是一个含 4 个 int 的数组
+    printf("arr2[0][1] = %d\n", (*(*parr2) + 1));
+    printf("%d\n", parr2[0][1]); // 2: 第 1 行第 2 个元素
+    printf("%d\n", parr2[1][2]); // 7: 第 2 行第 3 个元素
+
+    print_row(arr2, sizeof(arr2)/sizeof(arr2[0]));
+
+
+    // TODO 3、函数指针变量
+    //        注意：函数 test 与 &test 是等价的，都是函数 test 的地址
+    printf("%p\n", test);
+    printf("%p\n", &test);
+    // 以下两种写法含义表示是一样的
+    void (*pf)() = test;      // 定义一个函数指针变量，指向函数 test 的地址
+    void (*pf2)(void) = test; // 定义一个函数指针变量，指向函数 test 的地址（推荐）
+    // 解析：因为在 C 的声明中，() 的优先级比 * 高。括号决定了 pf 先和谁结合：
+    //     void *pf(void)：pf 就会先和后面的 (void) 结合，说明 pf 是一个函数；前面的 void * 表明这个函数返回 void * 指针。
+    //     void (*pf)(void)：pf 先和 * 结合，说明 pf 是一个指针；后面的 (void) 表明它指向一个无参数的函数。
+    // 所以 (*pf) 的括号不能省略，否则声明的就不是函数指针了。
+    // 对于无参数函数，在 C 中建议写成 void test(void)，对应的函数指针写成 void (*pf)(void) = test;。这样可以明确表示函数不接受参数；在 C23 之前，空括号 () 不能表达这个意思。
+
+    // 以下两种写法表达的意思是一样的
+    int (*pf3)(int,int) = Add;
+    int (*pf4)(int x,int y) = Add;
+    // 以下两种写法表达的意思是一样的，结果也是相同的
+    int result = pf4(10, 20);    // 函数指针变量 pf2 存的是函数 Add() 的地址，调用 pf2(10, 20) 根据这个指针调用它指向的函数，就相当于调用 Add(10, 20)
+    int result2 = (*pf4)(10, 20); // 将函数指针变量 pf2 进行解引用，即指向的函数 Add，再传入参数 10 和 20 进行调用
+
+    // 3.1、代码一
+    // (*(void (*)())0 )();  ❌运行时报错，地址 0 通常被操作系统刻意设为不可访问。但不影响读懂这段代码表示是什么意思。
+    // 分析：1、上述代码其实是一次函数调用，调用的是0地址处的一个函数，这个函数没有参数，没有返回值
+    //      2、代码中的 void (*)() 是函数指针类型，表示指向一个无参数、无返回值的函数的指针类型
+    //      3、(void (*)())0 类型放在括号中意思是强制类型转化，是将0这个整型值，强制类型转化成这种函数指针类型，也就是说0被当成函数的地址了
+    //      4、*(void (*)())0 就是调用0地址处的这个函数，根据函数指针的类型能知道，这个函数没有参数，也没有返回值
+    // 3.2、代码二
+    void (*signal(int, void(*)(int)))(int); // signal 函数的声明，返回值是一个函数指针，指向有一个 int 参数、返回值为 void 的函数
+    // 分析：1、上述代码是一次函数的声明
+    //      2、声明的函数名字叫 signal，函数的参数有两个，第一个参数是 int 类型，第二个参数是一个函数指针类型 void(*)(int)，signal 函数的返回值类型也是函数指针类型 void(*)(int)
+
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
