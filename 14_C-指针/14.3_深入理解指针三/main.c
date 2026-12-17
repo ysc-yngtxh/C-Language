@@ -7,8 +7,8 @@
 
 void test(int arr[10]) { // 形参 arr[10] 实际上就是 int *arr，表示传入的是一个指向整数的指针
     // 不能使用参数部分的数组，来计算数组的元素个数
-    int sz2 = sizeof(arr) / sizeof(arr[0]); // 这里的 sizeof(arr)，计算的是指针的大小除以指针的大小，结果是 2
-    printf("sz2 = %d\n", sz2);
+    int sz = sizeof(arr) / sizeof(arr[0]); // 这里的 sizeof(arr)，计算的是指针的大小除以指针的大小，结果是 2
+    printf("sz = %d\n", sz);
 }
 void bubbleSort(int arr[], int sz) {
     for (int i = 0; i < sz-1; i++) {
