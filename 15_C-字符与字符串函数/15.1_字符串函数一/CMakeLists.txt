@@ -3,10 +3,10 @@
 # 在这里就是使用的CMake构建，CMakeLists.txt 就是定义这个构建过程的文件。
 
 cmake_minimum_required(VERSION 4.1)  # 指定CMake的最低版本
-project(15.1_C-StringFunction1 C)           # 定义项目名称
+project(15.1_C-StringFunc1 C)           # 定义项目名称
 
 # 使用的C编译器设定为C11标准
 set(CMAKE_C_STANDARD 11)
 
 # 定义可执行文件目标，告诉CMake构建一个可执行文件
-add_executable(15.1_C-StringFunction1 main.c)
+add_executable(15.1_C-StringFunc1 main.c)
