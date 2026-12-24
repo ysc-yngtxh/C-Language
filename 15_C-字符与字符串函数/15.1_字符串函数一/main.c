@@ -5,7 +5,6 @@
 // .h       - 头文件（header file）的后缀
 #include <stdio.h>
 
-
 int main(void) {
 
     // iscntrl()函数用于判断一个字符是否为控制字符。控制字符是指那些不打印的字符，例如换行符、回车符、制表符等。该函数的原型定义在头文件<ctype.h>中。
