@@ -63,5 +63,5 @@ add_subdirectory(15_C-字符与字符串函数/15.4_字符串函数strcmp、strn
 add_subdirectory(15_C-字符与字符串函数/15.5_字符串函数strstr 15.5_C-StringFunc5-build)
 add_subdirectory(15_C-字符与字符串函数/15.6_字符串函数strtok 15.6_C-StringFunc6-build)
 add_subdirectory(15_C-字符与字符串函数/15.7_字符串函数strerror 15.7_C-StringFunc7-build)
-#add_subdirectory(16_C-内存函数 16.1_C-StringFunc1-build)
-#add_subdirectory(17_C-结构体 17.1_C-StringFunc1-build)
+add_subdirectory(16_C-内存函数/16.1_内存函数 16.1_C-MemoryFunc1-build)
+add_subdirectory(17_C-结构体/17.1_结构体 17.1_C-Structure1-build)
