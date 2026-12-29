@@ -23,7 +23,7 @@ int main(void) {
     //        但后面的子串并没有被删除，只是被 '\0' 隔开了。每个子串的字符内容都还在缓冲区里，地址就是 strtok 每次返回的指针。
     //        因此，如果需要保留原始字符串的话，在使用 strtok 前通过创建副本【buf1、buf2、buf3】的方式操作。
 
-    // strtok函数为什么在后续调用传 NULL 值？
+    // strtok函数为什么在 后续调用 传 NULL 值？
     //     strtok 在函数内部维护了一个静态指针变量（可以理解为 static char *saved_position），用来保存"上次切完后停在哪里"。
     //     strtok 的两次调用之间需要"跨调用保存状态"，而函数局部变量在函数返回后就销毁了，只有 static 变量能活到下一次调用。
     //     如果在 后续调用 中第一个参数传 非NULL：strtok 会认为这是一次新的切分，会把 第一个参数值 当作新字符串，并且重置内部的静态指针状态。
@@ -37,7 +37,6 @@ int main(void) {
     strncpy(buf2, str, 30);
     strncpy(buf3, str, 30);
 
-
     // 调用方式一
     char* pr = strtok(buf1, p);
     printf("buf1 = %s, pr = %s\n", buf1, pr);  // buf1 = zhangpengwei, pr = zhangpengwei
@@ -48,7 +47,6 @@ int main(void) {
     pr = strtok(NULL, p);
     printf("buf1 = %s, pr = %s\n", buf1, pr);  // buf1 = zhangpengwei, pr = (null)
 
-
     // 调用方式二
     pr = strtok(buf2, p);  // 获取第一个子字符串
     while (pr != NULL) {
@@ -56,11 +54,11 @@ int main(void) {
         pr = strtok(NULL, p);
     }
 
-
     // 调用方式三
     for (pr = strtok(buf3, p); pr != NULL; pr = strtok(NULL, p)) {
         printf("buf3 = %s, pr = %s\n", buf3, pr);
     }
+
 
     return 0;  // 返回值 0，表示程序成功结束，用于退出程序
 }
