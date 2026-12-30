@@ -17,9 +17,9 @@ int main(void) {
     // 1、strcpy()函数用于将源字符串复制到目标字符串中，包括终止符'\0'。该函数的原型定义在头文件<string.h>中。
     //    其语法格式为：char *strcpy(char *dest, const char *src); 返回值为指向目标字符串dest的指针。
     char src[] = "Hello, World!";
-    char dest[20],dest2[20],dest3[20];        // 目标数组需要足够大以容纳源字符串和终止符'\0'
-    strcpy(dest, src);    // 将 src 字符串复制到 dest 中
-    printf("执行库函数 strcpy()：%s\n", dest);        // 输出：Hello, World!
+    char dest[20],dest2[20],dest3[20];               // 目标数组需要足够大以容纳源字符串和终止符'\0'
+    strcpy(dest, src);                               // 将 src 字符串复制到 dest 中
+    printf("执行库函数 strcpy()：%s\n", dest);         // 输出：Hello, World!
     my_strcpy(dest2, src);
     printf("执行自定义函数 my_strcpy()：%s\n", dest2);  // 输出：Hello, World!
     my_strcpy2(dest3, src);
@@ -27,9 +27,9 @@ int main(void) {
 
     // 2、strncpy()函数用于将源字符串的前n个字符复制到目标字符串中，包括终止符'\0'（如果源字符串长度小于n，则目标字符串会被填充为'\0'）。
     //    该函数的原型定义在头文件<string.h>中。其语法格式为：char *strncpy(char *dest, const char *src, size_t n);
-    char arr[20] = "=========",arr2[20] = "=========";
+    char arr[20]="=========", arr2[20]="=========";
     char arr3[] = "abcdefg";
-    strncpy(arr, arr3, 3); // 将 arr2 的前3个字符复制到 arr 中
+    strncpy(arr, arr3, 3);                           // 将 arr3 的前3个字符复制到 arr 中
     printf("执行库函数 strncpy()：%s\n", arr);         // 输出：abc======
     my_strncpy(arr2, arr3, 6);
     printf("执行自定义函数 my_strncpy()：%s\n", arr2);  // 输出：abcdef===
